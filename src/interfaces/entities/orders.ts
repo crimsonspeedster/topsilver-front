@@ -105,6 +105,7 @@ export type ShippingNovaPoshtaWarehouseObject = (
         shipping_method_type: 'nova_poshta_warehouse';
         np_area: string | null;
         np_city: string | null;
+        np_ttn?: string | null;
         np_warehouse: string;
         np_warehouse_address: string;
         np_warehouse_type: string;
@@ -120,6 +121,7 @@ export type ShippingNovaPoshtaCourierObject = (
         np_locality_name: string;
         np_house_number: string;
         np_apartment_number: string;
+        np_ttn?: string | null;
     }
 );
 
