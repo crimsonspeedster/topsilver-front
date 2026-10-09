@@ -35,7 +35,6 @@ export type OrderObject = {
     middle_name: string|null;
     phone: string;
     email: string;
-    discount_amount: string;
     coupon_code: string|null;
     payment_type: string;
     payment_data: PaymentDataObject;

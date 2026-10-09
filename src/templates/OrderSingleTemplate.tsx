@@ -57,16 +57,6 @@ const OrderSingleTemplate = (
                         </Col>
                     </Row>
 
-                    <Row className="mb-2">
-                        <Col sm={6} className="text-muted">
-                            {tOrderDetails('discount')}
-                        </Col>
-
-                        <Col sm={6} className="text-end">
-                            -{order.discount_amount}
-                        </Col>
-                    </Row>
-
                     <hr/>
 
                     <Row>
