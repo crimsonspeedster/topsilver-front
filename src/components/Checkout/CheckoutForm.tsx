@@ -182,7 +182,7 @@ const CheckoutForm = (
                 case 'nova_poshta_courier':
                     formData.append('np_street_ref', values.np_street?.value?.toString() ?? '');
                     formData.append('np_street_name', values.np_street?.label?.toString() ?? '');
-                    formData.append('np_locality_ref', values.np_locality?.label?.toString() ?? '');
+                    formData.append('np_locality_ref', values.np_locality?.value?.toString() ?? '');
                     formData.append('np_locality_name', values.np_locality?.label?.toString() ?? '');
                     break;
 
