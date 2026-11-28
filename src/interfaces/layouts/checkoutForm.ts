@@ -20,7 +20,10 @@ export type CheckoutFormValues = {
     np_city: SelectOption | null,
     np_warehouse: SelectOption | null,
 
-    np_locality: SelectOption | null,
+    np_locality_full: SelectOption | null,
+    np_locality_name: string,
+    np_locality_type: string,
+    np_area_name: string,
     np_street: SelectOption | null,
     np_house_number: string,
     np_apartment_number: string,

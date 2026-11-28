@@ -7,7 +7,7 @@ import {ShopsPickupObject} from "@interfaces/entities/shops";
 import {SettingsPromiseObject} from "@interfaces/entities/settings";
 import {WishlistObject} from "@interfaces/entities/wishlist";
 import {OrderItemProductVariantAttributesObject} from "@interfaces/entities/orders";
-import {ComponentType} from "react";
+import React, {ComponentType} from "react";
 import dynamic from "next/dynamic";
 import {LayoutObject} from "@interfaces/entities/page";
 
@@ -126,6 +126,18 @@ export const normalizePhone = (phone: string): string => {
     }
 
     return value;
+};
+
+export const isSelectOption = (
+    value: unknown
+): value is SelectOption => {
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        !Array.isArray(value) &&
+        'label' in value &&
+        'value' in value
+    );
 };
 
 type BlockLayout = LayoutObject['layout'];

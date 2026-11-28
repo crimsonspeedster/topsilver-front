@@ -13,13 +13,13 @@ import {AsyncPaginateField} from "@src/components/Form/AsyncPaginateField";
 const NPCourier = () => {
     const tCheckout = useTranslations('Checkout');
     const {values, setFieldValue} = useFormikContext<CheckoutFormValues>();
-    const selectedLocality = values.np_locality;
+    const selectedLocality = values.np_locality_full;
 
     useEffect(() => {
         setFieldValue('np_street', null);
         setFieldValue('np_house_number', '');
         setFieldValue('np_apartment_number', '');
-    }, [values.np_locality]);
+    }, [values.np_locality_full]);
 
     useEffect(() => {
         setFieldValue('np_house_number', '');
@@ -31,7 +31,7 @@ const NPCourier = () => {
             <h3 className="mb-3">{tCheckout('enter_delivery_address')}</h3>
 
             <AsyncPaginateField<CheckoutFormValues>
-                name="np_locality"
+                name="np_locality_full"
                 label={tCheckout('select_locality')}
                 placeholder={tCheckout('min_3_symbols')}
                 required={true}
@@ -58,6 +58,11 @@ const NPCourier = () => {
                             options: localities.map((item) => ({
                                 label: `${item.SettlementTypeDescription} ${item.Description}, ${item.AreaDescription}`,
                                 value: item.Ref,
+                                data: {
+                                    np_locality_name: item.Description,
+                                    np_locality_type: item.SettlementTypeDescription,
+                                    np_area_name: item.AreaDescription,
+                                },
                             })),
                             hasMore: false,
                             additional: {

@@ -103,7 +103,28 @@ const CheckoutForm = (
                 schema.notRequired(),
         }),
 
-        np_locality: Yup.mixed().when('shipping_method', {
+        np_locality_full: Yup.mixed().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'nova_poshta_courier',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) =>
+                schema.notRequired(),
+        }),
+
+        np_locality_name: Yup.mixed().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'nova_poshta_courier',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) =>
+                schema.notRequired(),
+        }),
+
+        np_locality_type: Yup.mixed().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'nova_poshta_courier',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) =>
+                schema.notRequired(),
+        }),
+
+        np_area_name: Yup.mixed().when('shipping_method', {
             is: (sm: ShippingMethodObject|null) => sm?.type === 'nova_poshta_courier',
             then: (schema) => schema.required(tForm('errors.required')),
             otherwise: (schema) =>
@@ -141,7 +162,10 @@ const CheckoutForm = (
         np_city: null,
         np_warehouse: null,
 
-        np_locality: null,
+        np_locality_full: null,
+        np_area_name: '',
+        np_locality_type: '',
+        np_locality_name: '',
         np_street: null,
         np_house_number: '',
         np_apartment_number: '',
@@ -166,8 +190,6 @@ const CheckoutForm = (
         });
 
         if (values.shipping_method) {
-            console.log(values);
-
             formData.append('shipping_method_id', values.shipping_method.id.toString())
 
             switch (values.shipping_method.type) {
@@ -182,8 +204,11 @@ const CheckoutForm = (
                 case 'nova_poshta_courier':
                     formData.append('np_street_ref', values.np_street?.value?.toString() ?? '');
                     formData.append('np_street_name', values.np_street?.label?.toString() ?? '');
-                    formData.append('np_locality_ref', values.np_locality?.value?.toString() ?? '');
-                    formData.append('np_locality_name', values.np_locality?.label?.toString() ?? '');
+                    formData.append('np_locality_ref', values.np_locality_full?.value?.toString() ?? '');
+                    formData.append('np_locality_full', values.np_locality_full?.label?.toString() ?? '');
+                    formData.append('np_locality_name', values.np_locality_name);
+                    formData.append('np_locality_type', values.np_locality_type);
+                    formData.append('np_area_name', values.np_area_name);
                     break;
 
                 default:

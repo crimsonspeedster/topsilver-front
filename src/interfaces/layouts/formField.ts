@@ -18,6 +18,7 @@ export type FormPhoneFieldProps<
 export type SelectOption = {
     label: string;
     value: string | number;
+    data?: Record<string, any>;
 };
 
 export type SelectGroup = GroupBase<SelectOption>;

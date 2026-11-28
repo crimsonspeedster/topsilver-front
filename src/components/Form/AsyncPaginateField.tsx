@@ -6,6 +6,7 @@ import {SelectOption} from "@interfaces/layouts/formField";
 import dynamic from "next/dynamic";
 import {GroupBase} from "react-select";
 import React from "react";
+import {isSelectOption} from "@src/helpers";
 
 
 const AsyncPaginate = dynamic(
@@ -113,6 +114,14 @@ export const AsyncPaginateField = <T extends Record<string, any>,>(
                             name as string,
                             selected ?? null
                         );
+
+                        if (isSelectOption(selected) && selected.data) {
+                            Object.entries(selected.data).forEach(
+                                ([field, value]) => {
+                                    f.setFieldValue(field, value);
+                                }
+                            );
+                        }
                     }
                 }}
                 onBlur={() => {
