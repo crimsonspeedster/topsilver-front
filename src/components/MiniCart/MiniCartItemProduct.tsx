@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {CartItemProductObject} from "@interfaces/entities/cart";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import FallbackImage from "@assets/images/fallback.png";
 import Quantity from "@src/components/Product/Forms/Quantity";
 import CartItemRemove from "@src/components/Cart/CartItemRemove";
@@ -31,6 +31,10 @@ const MiniCartItemProduct = (
 
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [quantity, setQuantity] = useState<number>(item.quantity);
+
+    useEffect(() => {
+        setQuantity(item.quantity);
+    }, [item.quantity]);
 
     const handleQty = async (qty: number) => {
         if (isSubmitting) {

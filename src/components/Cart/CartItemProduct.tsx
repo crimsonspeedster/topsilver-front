@@ -7,7 +7,7 @@ import {CartItemProductObject} from "@interfaces/entities/cart";
 import Link from "next/link";
 import CartItemRemove from "@src/components/Cart/CartItemRemove";
 import Quantity from "@src/components/Product/Forms/Quantity";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 import {useCartStore} from "@src/store/cart-store";
 import axiosClient from "@lib/axiosClient";
@@ -32,6 +32,10 @@ const CartItemProduct = (
 
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
     const [quantity, setQuantity] = useState<number>(item.quantity);
+
+    useEffect(() => {
+        setQuantity(item.quantity);
+    }, [item.quantity]);
 
     const handleQty = async (qty: number) => {
         if (isSubmitting) {
