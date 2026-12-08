@@ -3,6 +3,7 @@ import {LabelsObject} from "@interfaces/entities/label";
 import {attributeObject, attributeTermFunctionalityObject, attributeTermObject} from "@interfaces/entities/attribute";
 import {TaxonomyCollectionObject, TaxonomyFiltersObject} from "@interfaces/entities/taxonomy";
 import {ReviewObject} from "@interfaces/entities/reviews";
+import {CityObject} from "@interfaces/entities/city";
 
 
 export type VariantAttributeObject = {
@@ -66,6 +67,7 @@ export type ProductObject = {
     stock: number,
     stock_status: string,
     sku: string,
+    shops: GroupedShopsByCityObject[],
     rating_avg: string,
     rating_count: number,
     rating_distribution: number[],
@@ -79,6 +81,18 @@ export type ProductObject = {
     group_products: ProductCardObject[],
     cross_sells: ProductCardObject[],
     bundles: BundleObject[],
+}
+
+export type ShopObject = {
+    id: number,
+    title: string,
+    city: CityObject | null,
+    address: string,
+}
+
+export type GroupedShopsByCityObject = {
+    city: CityObject,
+    shops: ShopObject[],
 }
 
 export type ProductCardObject = Pick<
