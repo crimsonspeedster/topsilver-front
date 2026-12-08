@@ -1,24 +1,30 @@
-import {TaxonomyCollectionObject} from "@interfaces/entities/taxonomy";
 import {useTranslations} from "next-intl";
 import Link from "next/link";
+import {Accordion} from "react-bootstrap";
+import {ProductObject} from "@interfaces/entities/product";
 
-
-type Props = {
-    collections?: TaxonomyCollectionObject[],
-    promotions?: TaxonomyCollectionObject[],
-    categories?: TaxonomyCollectionObject[],
-    sku: string,
-};
+type Props = Pick<
+    ProductObject,
+    | 'collections'
+    | 'promotions'
+    | 'categories'
+    | 'sku'
+    | 'stock_status'
+    | 'shops'
+>;
 
 const ProductInfo = (
     {
+        stock_status,
         collections,
         promotions,
         categories,
         sku,
+        shops,
     }: Props
 ) => {
     const t = useTranslations('Product');
+    const tShops = useTranslations('Shops');
 
     return (
         <div className="mt-4">
@@ -97,6 +103,43 @@ const ProductInfo = (
                     }
                 </p>
             }
+
+            {stock_status === 'in_stock' &&  shops.length > 0 && (
+                <div className="mt-2">
+                    <h6>{t('shop_availability')}:</h6>
+
+                    <Accordion>
+                        {shops.map((cityGroup) => (
+                            <Accordion.Item eventKey={String(cityGroup.city.id)} key={cityGroup.city.id}>
+                                <Accordion.Header>{cityGroup.city.name}</Accordion.Header>
+
+                                <Accordion.Body>
+                                    <ul className="list-unstyled mb-0">
+                                        {cityGroup.shops.map((shop, index) => (
+                                            <li
+                                                key={shop.id}
+                                                className={index === cityGroup.shops.length - 1 ? '' : 'mb-3'}
+                                            >
+                                                <div className="fw-semibold">{shop.title}</div>
+
+                                                <div className="text-muted">
+                                                    {tShops('time_working')}: {tShops('mon_sun')} <span dangerouslySetInnerHTML={{__html: shop.time_working}} />
+                                                </div>
+
+                                                <div className="text-muted">{tShops('address')}: {shop.address}</div>
+
+                                                <div className="text-muted">
+                                                    {tShops('phone')}: <a href={`tel:${shop.phone}`}>{shop.phone}</a>
+                                                </div>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </Accordion.Body>
+                            </Accordion.Item>
+                        ))}
+                    </Accordion>
+                </div>
+            )}
         </div>
     );
 }

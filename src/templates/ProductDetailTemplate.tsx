@@ -110,6 +110,7 @@ const ProductDetailTemplate = (
                 stock={product.stock}
                 stock_status={product.stock_status}
                 bundles={product.bundles}
+                shops={product.shops}
             />
 
             <ProductTabs

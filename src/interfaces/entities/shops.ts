@@ -12,6 +12,7 @@ export type ShopsPickupObject = {
 
 export type ShopsObject =
     | (ContentEntityObject & {
+        city: CityObject | null,
         address: string;
         address_link: string;
         phone: string;

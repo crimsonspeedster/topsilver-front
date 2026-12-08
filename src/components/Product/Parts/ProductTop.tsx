@@ -52,6 +52,7 @@ const ProductTop = (
                             manage_stock={props.manage_stock}
                             stock_status={props.stock_status}
                             short_description={props.short_description}
+                            shops={props.shops}
                             size_guide={props.size_guide}
                             delivery_and_return={props.delivery_and_return}
                         />

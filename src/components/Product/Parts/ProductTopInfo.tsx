@@ -102,6 +102,8 @@ const ProductTopInfo = (
                 categories={props.categories}
                 promotions={props.promotions}
                 sku={props.sku}
+                shops={props.shops}
+                stock_status={props.stock_status}
             />
         </>
     );

@@ -155,7 +155,8 @@
     "link_copied": "Посилання скопійоване",
     "current_bundle_product": "Поточний продукт",
     "add_bundle_to_cart": "Додати бандл у кошик",
-    "bundle_price": "Ціна бандла"
+    "bundle_price": "Ціна бандла",
+    "shop_availability": "Наявність у магазині"
   },
   "Cart": {
     "cart": "Кошик",
@@ -214,7 +215,9 @@
   },
   "Shops": {
     "address": "Адреса",
-    "phone": "Номер телефону"
+    "phone": "Номер телефону",
+    "time_working": "Час роботи",
+    "mon_sun": "Пн - Нд"
   },
   "Wishlist": {
     "wishlist": "Список бажань"

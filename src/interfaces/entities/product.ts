@@ -4,6 +4,7 @@ import {attributeObject, attributeTermFunctionalityObject, attributeTermObject} 
 import {TaxonomyCollectionObject, TaxonomyFiltersObject} from "@interfaces/entities/taxonomy";
 import {ReviewObject} from "@interfaces/entities/reviews";
 import {CityObject} from "@interfaces/entities/city";
+import {ShopsObject} from "@interfaces/entities/shops";
 
 
 export type VariantAttributeObject = {
@@ -83,16 +84,9 @@ export type ProductObject = {
     bundles: BundleObject[],
 }
 
-export type ShopObject = {
-    id: number,
-    title: string,
-    city: CityObject | null,
-    address: string,
-}
-
 export type GroupedShopsByCityObject = {
     city: CityObject,
-    shops: ShopObject[],
+    shops: ShopsObject[],
 }
 
 export type ProductCardObject = Pick<

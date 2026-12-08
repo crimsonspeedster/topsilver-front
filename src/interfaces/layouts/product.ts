@@ -22,6 +22,7 @@ export type ProductTopProps = Pick<
     | 'stock_status'
     | 'sku'
     | 'bundles'
+    | 'shops'
 >  & {
     size_guide: string|null,
     delivery_and_return: string|null,
@@ -45,6 +46,7 @@ export type ProductTopInfoProps = Pick<
     | 'manage_stock'
     | 'stock_status'
     | 'stock'
+    | 'shops'
 > & {
     size_guide: string|null,
     delivery_and_return: string|null,
