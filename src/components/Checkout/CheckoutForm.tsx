@@ -264,6 +264,10 @@ const CheckoutForm = (
                     router.replace(response.data.payment.data.pageUrl);
                     return;
 
+                case 'wayforpay':
+                    router.replace(response.data.payment.data.url);
+                    return;
+
                 case 'liqpay':
                     setLiqPayData({
                         data: response.data.payment.data.data,
