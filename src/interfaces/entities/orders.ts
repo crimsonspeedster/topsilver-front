@@ -99,27 +99,37 @@ export type ShippingLocalPickupObject = (
     }
 );
 
+export type ShippingUKRPoshtaObject = (
+    ShippingBaseObject & {
+        shipping_method_type: 'ukr_poshta';
+        ukr_poshta_office_address?: string | null;
+        ukr_poshta_city_name?: string | null;
+        ukr_poshta_region_name?: string | null;
+        ukr_poshta_office_postcode?: string | null;
+    }
+);
+
 export type ShippingNovaPoshtaWarehouseObject = (
     ShippingBaseObject & {
         shipping_method_type: 'nova_poshta_warehouse';
-        np_area: string | null;
-        np_city: string | null;
+        np_area?: string | null;
+        np_city?: string | null;
         np_ttn?: string | null;
-        np_warehouse: string;
-        np_warehouse_address: string;
-        np_warehouse_type: string;
+        np_warehouse?: string | null;
+        np_warehouse_address?: string | null;
+        np_warehouse_type?: string | null;
     }
 );
 
 export type ShippingNovaPoshtaCourierObject = (
     ShippingBaseObject & {
         shipping_method_type: 'nova_poshta_courier';
-        np_street_ref: string;
-        np_street_name: string;
-        np_locality_ref: string;
-        np_locality_name: string;
-        np_house_number: string;
-        np_apartment_number: string;
+        np_street_ref?: string | null;
+        np_street_name?: string | null;
+        np_locality_ref?: string | null;
+        np_locality_name?: string | null;
+        np_house_number?: string | null;
+        np_apartment_number?: string | null;
         np_ttn?: string | null;
     }
 );
@@ -127,4 +137,5 @@ export type ShippingNovaPoshtaCourierObject = (
 export type ShippingDataObject =
     | ShippingLocalPickupObject
     | ShippingNovaPoshtaWarehouseObject
-    | ShippingNovaPoshtaCourierObject;
+    | ShippingNovaPoshtaCourierObject
+    | ShippingUKRPoshtaObject;

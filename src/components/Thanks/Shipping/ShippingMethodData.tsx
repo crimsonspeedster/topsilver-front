@@ -2,6 +2,7 @@ import {ShippingDataObject} from "@interfaces/entities/orders";
 import LocalPickupData from "@src/components/Thanks/Shipping/LocalPickupData";
 import NPCourierData from "@src/components/Thanks/Shipping/NPCourierData";
 import NPWarehouseData from "@src/components/Thanks/Shipping/NPWarehouseData";
+import UKRPoshtaData from "@src/components/Thanks/Shipping/UKRPoshtaData";
 
 
 type Props = {
@@ -26,6 +27,11 @@ const ShippingMethodData = (
 
         case 'nova_poshta_courier':
             return <NPCourierData
+                item={item}
+            />;
+
+        case 'ukr_poshta':
+            return <UKRPoshtaData
                 item={item}
             />;
 

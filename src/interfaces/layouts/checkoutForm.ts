@@ -20,6 +20,12 @@ export type CheckoutFormValues = {
     np_city: SelectOption | null,
     np_warehouse: SelectOption | null,
 
+    ukr_poshta_region: string,
+    ukr_poshta_city: SelectOption | null,
+    ukr_poshta_office: SelectOption | null,
+    ukr_poshta_office_address: string,
+    ukr_poshta_office_postcode: string,
+
     np_locality_full: SelectOption | null,
     np_locality_name: string,
     np_locality_type: string,

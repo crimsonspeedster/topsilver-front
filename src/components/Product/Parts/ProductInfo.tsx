@@ -9,9 +9,7 @@ type Props = Pick<
     | 'promotions'
     | 'categories'
     | 'sku'
-    | 'stock_status'
-    | 'shops'
->;
+> & Partial<Pick<ProductObject, 'stock_status' | 'shops'>>;
 
 const ProductInfo = (
     {
@@ -104,7 +102,7 @@ const ProductInfo = (
                 </p>
             }
 
-            {stock_status === 'in_stock' &&  shops.length > 0 && (
+            {stock_status === 'in_stock' && shops && shops.length > 0 && (
                 <div className="mt-2">
                     <h6>{t('shop_availability')}:</h6>
 

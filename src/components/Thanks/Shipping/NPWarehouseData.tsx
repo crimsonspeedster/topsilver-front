@@ -25,7 +25,10 @@ const NPWarehouseData = (
                     <p className="mb-2">{item.np_city}</p>
                 }
 
-                <p className="mb-0">{item.np_warehouse}</p>
+                {
+                    item.np_warehouse &&
+                    <p className="mb-0">{item.np_warehouse}</p>
+                }
             </div>
         </>
     );

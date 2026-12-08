@@ -103,6 +103,24 @@ const CheckoutForm = (
                 schema.notRequired(),
         }),
 
+        ukr_poshta_region: Yup.string().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'ukr_poshta',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) => schema.notRequired(),
+        }),
+
+        ukr_poshta_city: Yup.mixed().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'ukr_poshta',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) => schema.notRequired(),
+        }),
+
+        ukr_poshta_office: Yup.mixed().when('shipping_method', {
+            is: (sm: ShippingMethodObject|null) => sm?.type === 'ukr_poshta',
+            then: (schema) => schema.required(tForm('errors.required')),
+            otherwise: (schema) => schema.notRequired(),
+        }),
+
         np_locality_full: Yup.mixed().when('shipping_method', {
             is: (sm: ShippingMethodObject|null) => sm?.type === 'nova_poshta_courier',
             then: (schema) => schema.required(tForm('errors.required')),
@@ -162,6 +180,12 @@ const CheckoutForm = (
         np_city: null,
         np_warehouse: null,
 
+        ukr_poshta_region: '',
+        ukr_poshta_city: null,
+        ukr_poshta_office: null,
+        ukr_poshta_office_address: '',
+        ukr_poshta_office_postcode: '',
+
         np_locality_full: null,
         np_area_name: '',
         np_locality_type: '',
@@ -209,6 +233,14 @@ const CheckoutForm = (
                     formData.append('np_locality_name', values.np_locality_name);
                     formData.append('np_locality_type', values.np_locality_type);
                     formData.append('np_area_name', values.np_area_name);
+                    break;
+
+                case 'ukr_poshta':
+                    formData.append('ukr_poshta_region_ref', values.ukr_poshta_region);
+                    formData.append('ukr_poshta_city_ref', values.ukr_poshta_city?.value?.toString() ?? '');
+                    formData.append('ukr_poshta_office_ref', values.ukr_poshta_office?.value?.toString() ?? '');
+                    formData.append('ukr_poshta_office_address', values.ukr_poshta_office_address);
+                    formData.append('ukr_poshta_office_postcode', values.ukr_poshta_office_postcode);
                     break;
 
                 default:

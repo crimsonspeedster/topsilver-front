@@ -1,6 +1,7 @@
 import LocalPickup from "@src/components/Checkout/Shipping/LocalPickup";
 import NPCourier from "@src/components/Checkout/Shipping/NPCourier";
 import NPWarehouse from "@src/components/Checkout/Shipping/NPWarehouse";
+import UkrPoshtaWarehouse from "@src/components/Checkout/Shipping/UkrPoshtaWarehouse";
 
 type Props = {
     type: string;
@@ -19,6 +20,10 @@ const ShippingMethodItem = (
         case 'nova_poshta_courier':
             return (
                 <NPCourier />
+            );
+        case 'ukr_poshta':
+            return (
+                <UkrPoshtaWarehouse />
             );
         default:
             return (
