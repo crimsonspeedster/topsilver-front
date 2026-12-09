@@ -104,8 +104,6 @@ export type ProductCardObject = Pick<
     | 'stock'
     | 'manage_stock'
     | 'discount_percent'
-    | 'variants'
-    | 'variant_attributes'
 > & {
     slug: string,
 }
