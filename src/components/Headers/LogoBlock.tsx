@@ -11,7 +11,7 @@ type Props = {
 const LogoBlock = (
     {
         logo,
-        className,
+        className='',
     }: Props
 ) => {
     const pathname = usePathname();

@@ -8,6 +8,7 @@ export type SettingsPromiseObject =
     | ImageSettingsObject
     | TextSettingsObject
     | MarkdownSettingsObject
+    | CodeSettingsObject
     | ContactsSettingsObject
     | ProductAdvantagesSettingsObject
     | RelationPageSettingsObject
@@ -45,6 +46,14 @@ export type TextSettingsObject =
 export type MarkdownSettingsObject =
     SettingBaseObject & {
         type: 'markdown';
+        value: {
+            data: string;
+        }
+    };
+
+export type CodeSettingsObject =
+    SettingBaseObject & {
+        type: 'code';
         value: {
             data: string;
         }

@@ -15,7 +15,7 @@ const WishListButton = (
     {
         id,
         parentClasses,
-        childClasses,
+        childClasses='',
     }: Props
 ) => {
     const [isLoading, setIsLoading] = useState<boolean>(false);

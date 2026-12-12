@@ -11,6 +11,8 @@ const IndexPage = async () => {
         notFound();
     }
 
+    console.log(pageData);
+
     return (
         <PageTemplate
             page={pageData}

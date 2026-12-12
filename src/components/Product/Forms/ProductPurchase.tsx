@@ -1,13 +1,12 @@
 "use client";
 
-import Quantity from "@src/components/Product/Forms/Quantity";
+// import Quantity from "@src/components/Product/Forms/Quantity";
 import React, {useEffect, useState} from "react";
 import {useTranslations} from "next-intl";
 import {ProductPurchaseProps} from "@interfaces/layouts/product";
 import {toast} from "react-toastify";
 import axiosClient from "@lib/axiosClient";
 import {CartObject} from "@interfaces/entities/cart";
-import WishListButton from "@src/components/Product/Parts/WishListButton";
 import Variations from "@src/components/Product/Parts/Variations";
 import {ProductVariantObject} from "@interfaces/entities/product";
 import NotifyMe from "@src/components/Product/NotifyMe";
@@ -197,12 +196,12 @@ const ProductPurchase = (
                         product_id={props.id}
                     />
                     :
-                    <div className="d-flex flex-wrap align-items-center gap-2">
-                        <Quantity
-                            value={quantity}
-                            onChange={setQuantity}
-                            max={maxQty}
-                        />
+                    <div className="d-flex flex-wrap flex-column flex-sm-row align-items-sm-center  gap-2">
+                        {/*<Quantity*/}
+                        {/*    value={quantity}*/}
+                        {/*    onChange={setQuantity}*/}
+                        {/*    max={maxQty}*/}
+                        {/*/>*/}
 
                         <button
                             className="text-uppercase btn btn-primary"
@@ -215,19 +214,13 @@ const ProductPurchase = (
                         {
                             props.showBuyInOnClick &&
                             <button
-                                className="text-uppercase btn btn-teal"
+                                className="text-uppercase btn btn-secondary"
                                 disabled={isSubmitting}
                                 onClick={handleBuyInOneClick}
                             >
                                 {tProduct('buy_in_one_click')}
                             </button>
-
                         }
-
-                        <WishListButton
-                            id={props.id}
-                            parentClasses="product_wishlist square-40 rounded-circle border border-dark bg-transparent text-center leading-40"
-                        />
                     </div>
             }
 

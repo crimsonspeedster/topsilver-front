@@ -125,21 +125,21 @@ const LoginModal = (
                     onSubmit={formik.handleSubmit}
                     className="mb-3"
                 >
+                    <PhoneFormField
+                        label={tAuth('phone')}
+                        name="phone"
+                        formik={formik}
+                        required={false}
+                    />
+
+                    <p>{tAuth('or')}</p>
+
                     <FormField
                         label={tAuth('email')}
                         name="email"
                         formik={formik}
                         required={false}
                         type="email"
-                    />
-
-                    <p>{tAuth('or')}</p>
-
-                    <PhoneFormField
-                        label={tAuth('phone')}
-                        name="phone"
-                        formik={formik}
-                        required={false}
                     />
 
                     <FormField
@@ -159,22 +159,18 @@ const LoginModal = (
                     </Button>
                 </Form>
 
-                <p className="text-muted">
-                    {tAuth('new_customer')}
+                <Link
+                    href="/register"
+                    className="btn btn-secondary d-block text-center"
+                    onNavigate={handleLoginClose}
+                > {tAuth('create_your_account')}</Link>
 
-                    <Link
-                        href="/register"
-                        className="product-title"
-                        onNavigate={handleLoginClose}
-                    > {tAuth('create_your_account')}</Link>
-                </p>
-
-                <p className="text-muted">
+                <p className="text-muted mb-0 mt-2">
                     {tAuth('lost_password')}
 
                     <Link
                         href="/forgot-password"
-                        className="product-title"
+                        className=""
                         onNavigate={handleLoginClose}
                     > {tAuth('recover_password')}</Link>
                 </p>

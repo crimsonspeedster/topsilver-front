@@ -15,13 +15,13 @@ export type BannersSliderObject = {
 }
 
 export type BannersSliderItemObject = {
-    text_color: 'white' | 'black';
-    position: 'left' | 'center';
+    text_color?: 'white' | 'black' | null;
+    position?: 'left' | 'center' | null;
     overhead?: string|null;
-    title: string;
-    title_tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+    title?: string|null;
+    title_tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | null;
     image: string;
-    button: (
+    button?: (
         LayoutBaseObject & {
             layout: 'Button';
             attributes: ButtonObject;

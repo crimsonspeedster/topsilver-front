@@ -105,8 +105,8 @@ const Page = async (
                 breadcrumbs={data.breadcrumbs}
                 reviews={data.reviews}
                 advantages={productAdvantagesFromSettings ? productAdvantagesFromSettings as (LayoutBaseObject & AdvantagesLayoutObject)[] : undefined}
-                size_guide={DeliveryAndReturnFromSettings ? DeliveryAndReturnFromSettings as string : null}
-                delivery_and_return={SizeGuideFromSettings ? SizeGuideFromSettings as string : null}
+                size_guide={SizeGuideFromSettings ? SizeGuideFromSettings as string : null}
+                delivery_and_return={DeliveryAndReturnFromSettings ? DeliveryAndReturnFromSettings as string : null}
             />;
         case 'shop':
             return (

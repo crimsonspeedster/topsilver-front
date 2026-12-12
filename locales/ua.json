@@ -1,7 +1,7 @@
 {
   "Form": {
     "buttons": {
-      "sign_in": "Увійдіть",
+      "sign_in": "Увійти",
       "send": "Надіслати",
       "update": "Оновити",
       "notify_button": "Повідомити",
@@ -52,7 +52,7 @@
     "number": "Хоча б одну цифру",
     "profile_updated_successfully": "Профіль успішно оновлено",
     "authorization_successfully": "Ви успішно увійшли",
-    "create_your_account": "Створіть свій акаунт",
+    "create_your_account": "Зареєструватись",
     "recover_password": "Відновити пароль",
     "lost_password": "Забули пароль?",
     "new_customer": "Новий клієнт?",
@@ -140,7 +140,7 @@
     "quick_view": "Швидкий перегляд",
     "quick_shop": "Швидка покупка",
     "add_to_cart": "Додати в кошик",
-    "buy_in_one_click": "Купити за 1 клiк",
+    "buy_in_one_click": "Швидке замовлення",
     "categories": "Категорії",
     "collections": "Колекції",
     "promotions": "Акції",

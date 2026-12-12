@@ -221,6 +221,14 @@ $font-size-mixing: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 26, 2
     background-color: rgba($black, 0.5);
 }
 
+.modal-overl .modal-content {
+    max-height: 90vh;
+}
+
+.modal-overl .modal-body {
+    overflow-y: auto;
+}
+
 .btn-close.btn-close-none {
     background: none;
     padding: 0;

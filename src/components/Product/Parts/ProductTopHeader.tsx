@@ -30,18 +30,16 @@ const ProductTopHeader = (
 
             {
                 stock_status === 'in_stock' &&
-                <div className="d-flex flex-wrap justify-content-between w-max">
-                    <ProductPrices
-                        price_formatted={price_formatted}
-                        price_on_sale_formatted={price_on_sale_formatted}
-                        discount_percent={discount_percent}
-                    />
-                </div>
+                <ProductPrices
+                    price_formatted={price_formatted}
+                    price_on_sale_formatted={price_on_sale_formatted}
+                    discount_percent={discount_percent}
+                />
             }
 
             {
                 short_description &&
-                <p className="text-muted">{short_description}</p>
+                <p className="text-muted mt-2">{short_description}</p>
             }
         </>
     );

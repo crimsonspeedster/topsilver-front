@@ -1,7 +1,7 @@
 import {LayoutBaseObject} from "@interfaces/entities/page";
 
 export type FaqObject = {
-    blocks: FaqItemLayoutObject[];
+    items: FaqItemLayoutObject[];
 }
 
 export type FaqItemLayoutObject = (

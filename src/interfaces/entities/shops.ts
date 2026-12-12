@@ -15,7 +15,7 @@ export type ShopsObject =
         city: CityObject | null,
         address: string;
         address_link: string;
-        phone: string;
+        phone?: string | null;
         time_working: string;
     });
 
@@ -25,7 +25,7 @@ export type ShopsCollectionObject = {
     slug: string;
     address: string;
     address_link: string;
-    phone: string;
+    phone?: string | null;
     time_working: string;
     media: MediaObject|null;
 };

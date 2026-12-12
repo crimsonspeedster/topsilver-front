@@ -41,9 +41,12 @@ const ShopCollectionItem = (
 
                 <p className="mb-3">{tShops('address')}: <a href={shop.address_link} target="_blank" rel="nofollow noopener noindex">{shop.address}</a></p>
 
-                <p
-                    className="mb-3"
-                >{tShops('phone')}: <a href={`tel:+${shop.phone}`}>{shop.phone}</a></p>
+                {
+                    shop.phone &&
+                    <p
+                        className="mb-3"
+                    >{tShops('phone')}: <a href={`tel:+${shop.phone}`}>{shop.phone}</a></p>
+                }
 
                 <div
                     className=""

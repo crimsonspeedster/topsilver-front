@@ -12,44 +12,52 @@ const BannersSlide = (
         item
     }: Props
 ) => {
-    const TitleTag = item.title_tag;
+    const TitleTag = item.title_tag ?? 'h2';
 
     return (
         <div className="position-relative banners__slide d-flex align-items-center">
             <Image
                 src={item.image}
-                alt={item.title}
+                alt={item.title ?? 'banner'}
                 width={1920}
-                height={850}
-                className="object-fit-cover object-center w-100 position-absolute top-0 left-0 h-100 z-1"
+                height={700}
+                className="object-fit-contain object-center w-100 top-0 left-0 h-100 z-1"
             />
 
-            <BannersButton
-                button={item.button?.[0]?.attributes}
-            />
+            {
+                item.button && item.button.length > 0 &&
 
-            <div className="container position-relative z-1">
-                <div
-                    className={`row ${item.position === 'center' ? 'justify-content-center' : ''}`}
-                >
-                    <div className="col-lg-8">
-                        <div
-                            className={`content ${item.text_color === 'white' ? 'text-white' : ''} ${item.position === 'center' ? 'text-center' : ''}`}
-                        >
-                            {
-                                item.overhead &&
-                                <p className="fw-medium fs-18 mb-2">{item.overhead}</p>
-                            }
+                <BannersButton
+                    button={item.button[0].attributes}
+                />
+            }
 
-                            <TitleTag
-                                className="fs-50 fw-semibold mb-4"
+            {
+                item.title &&
+
+                <div className="container position-relative z-1">
+                    <div
+                        className={`row ${item.position === 'center' ? 'justify-content-center' : ''}`}
+                    >
+                        <div className="col-lg-8">
+                            <div
+                                className={`content ${item.text_color === 'white' ? 'text-white' : ''} ${item.position === 'center' ? 'text-center' : ''}`}
                             >
-                                {item.title}
-                            </TitleTag>
+                                {
+                                    item.overhead &&
+                                    <p className="fw-medium fs-18 mb-2">{item.overhead}</p>
+                                }
+
+                                <TitleTag
+                                    className="fs-50 fw-semibold mb-4"
+                                >
+                                    {item.title}
+                                </TitleTag>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            }
         </div>
     );
 }

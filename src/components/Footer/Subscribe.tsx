@@ -68,11 +68,15 @@ const Subscribe = (
     });
 
     return (
-        <div className="col-md-6 mb-2 col-lg-3 footer-accordion-item mt-3">
+        <div className="col-md-6 mb-2 col-lg-3 footer-accordion-item">
             <div className="pt-md-2">
                 {
                     description &&
-                    <p className="text-muted">{description}</p>
+                    <div className="text-muted mb-2"
+                        dangerouslySetInnerHTML={{
+                            __html: description
+                        }}
+                    />
                 }
 
                 <Form

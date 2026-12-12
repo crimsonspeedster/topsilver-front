@@ -72,35 +72,35 @@ const LayoutHeader4 = (
             <header className="header header-sticky">
                 <nav className="navbar navbar-expand-lg navbar-custom py-0 d-flex align-items-center">
                     <div className="container-fluid">
-                        {
-                            headerMenu &&
-                            <button
-                                className="d-lg-none btn p-0"
-                                onClick={()=>handleMobileMenu(true)}
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 30 16">
-                                    <rect width="30" height="1.5" />
-                                    <rect y="7" width="20" height="1.5" />
-                                    <rect y="14" width="30" height="1.5" />
-                                </svg>
-                            </button>
-                        }
+                        <div className="topbar-toolbar d-flex align-items-center gap-2 gap-md-3 d-lg-none">
+                            {
+                                headerMenu &&
+                                <button
+                                    className="btn p-0"
+                                    onClick={()=>handleMobileMenu(true)}
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 30 16">
+                                        <rect width="30" height="1.5" />
+                                        <rect y="7" width="20" height="1.5" />
+                                        <rect y="14" width="30" height="1.5" />
+                                    </svg>
+                                </button>
+                            }
+
+                            <SearchBadge
+                                handleClick={()=>handleSearchModal(true)}
+                            />
+                        </div>
 
                         <LogoBlock
-                            className="navbar-brand nav-link me-0 d-lg-none"
+                            className="navbar-brand py-0 nav-link me-0 d-lg-none position-relative"
                             logo={logo}
                         />
 
                         <div className="topbar-toolbar d-flex align-items-center gap-2 gap-md-3 d-lg-none">
-                            <SearchBadge
-                                handleClick={()=>handleSearchModal(true)}
-                            />
-
                             <LoginBadge
                                 handleClick={()=>handleLoginModal(true)}
                             />
-
-                            <WishListBadge />
 
                             <CartBadge
                                 isLink={true}

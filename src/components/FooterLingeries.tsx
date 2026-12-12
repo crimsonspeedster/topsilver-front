@@ -2,12 +2,15 @@
 
 import {MenuObject} from "@interfaces/entities/menu";
 import LogoBlock from "@src/components/Headers/LogoBlock";
-import SocialNav from "@src/components/Headers/SocialNav";
+// import SocialNav from "@src/components/Headers/SocialNav";
 import ContactsNav from "@src/components/Footer/ContactsNav";
 import Subscribe from "@src/components/Footer/Subscribe";
 import FooterMenu from "@src/components/Footer/FooterMenu";
-import {SocialLinkItemLayoutObject} from "@interfaces/entities/blocks/social-link-item";
+// import {SocialLinkItemLayoutObject} from "@interfaces/entities/blocks/social-link-item";
 import {ContactItemLinkLayoutObject, ContactItemTextLayoutObject} from "@interfaces/entities/blocks/contact-item";
+import Image from "next/image";
+import LogoVisaMaster from '@assets/images/logo/visamaster.webp';
+import LogoWayForPay from '@assets/images/logo/wayforpay.webp';
 
 
 type Props = {
@@ -15,7 +18,7 @@ type Props = {
     footerMenuSecond?: MenuObject;
     footerMenuThird?: MenuObject;
     logo: string;
-    socialLinks?: SocialLinkItemLayoutObject[];
+    description?: string | null;
     contacts?: (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[];
     subscribeDescription?: string | null;
 };
@@ -26,7 +29,7 @@ const FooterLingeries = (
         footerMenuSecond,
         footerMenuThird,
         logo,
-        socialLinks,
+        description,
         contacts,
         subscribeDescription,
     }: Props
@@ -34,38 +37,58 @@ const FooterLingeries = (
     return (
         <footer className="footer footer-lingerie">
             <div className="container">
+                <LogoBlock
+                    logo={logo}
+                    className="d-block w-max"
+                />
+
                 <div
-                    className="accordion row"
+                    className="accordion row mt-2"
                     id="footer-accordion"
                 >
                     <div className="col-md-4 col-lg-3 mb-2 footer-accordion-item">
-                        <LogoBlock
-                            logo={logo}
-                        />
 
                         {
-                            (
-                                (socialLinks && socialLinks.length > 0)
-                                ||
-                                (contacts && contacts.length > 0)
-                            ) &&
-                            <div className="mt-4 pt-2">
+                            description &&
+                            <div
+                                className="text-muted mb-4"
+                                dangerouslySetInnerHTML={{
+                                    __html: description
+                                }}
+                            />
+                        }
+
+                        {
+                            contacts && contacts.length > 0 &&
+                            <div>
                                 {
                                     contacts && contacts.length > 0 &&
                                     <ContactsNav
                                         contacts={contacts}
                                     />
                                 }
-
-                                {
-                                    socialLinks && socialLinks.length > 0 &&
-                                    <SocialNav
-                                        className="footer-social d-flex align-items-center gap-2 mt-4"
-                                        links={socialLinks}
-                                    />
-                                }
                             </div>
                         }
+
+                        <ul className="icons-list mt-2">
+                            <li>
+                                <Image
+                                    src={LogoVisaMaster}
+                                    alt="visa mastercard"
+                                    width={80}
+                                    height={25}
+                                />
+                            </li>
+
+                            <li>
+                                <Image
+                                    src={LogoWayForPay}
+                                    alt="wayforpay"
+                                    width={100}
+                                    height={20}
+                                />
+                            </li>
+                        </ul>
                     </div>
 
                     {

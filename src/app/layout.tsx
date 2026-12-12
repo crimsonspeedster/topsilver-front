@@ -53,6 +53,7 @@ export default async function Layout({children}: LayoutProps) {
     const topBannerFromSettings = searchSettingByKey('top_banner_text', settingsData);
     const subscribeDescriptionFromSettings = searchSettingByKey('subscribe_text', settingsData);
     const socialLinksFromSettings = searchSettingByKey('social_links', settingsData);
+    const footerDescriptionFromSettings = searchSettingByKey('footer_description', settingsData);
     const contactsFromSettings = searchSettingByKey('contacts', settingsData);
     const freeShippingFromSettings = searchSettingByKey('free_shipping', settingsData);
 
@@ -81,7 +82,7 @@ export default async function Layout({children}: LayoutProps) {
                                 <FooterLingeries
                                     contacts={contactsFromSettings as (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[]}
                                     logo={logoFromSettings ?? LogoPlaceholder}
-                                    socialLinks={socialLinksFromSettings ? socialLinksFromSettings as SocialLinkItemLayoutObject[] : undefined}
+                                    description={footerDescriptionFromSettings as string}
                                     footerMenuFirst={footerMenuFirst}
                                     footerMenuSecond={footerMenuSecond}
                                     footerMenuThird={footerMenuThird}

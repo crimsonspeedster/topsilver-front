@@ -248,10 +248,10 @@
 }
 
 a {
-    color: $body-color !important;
+    color: $body-color;
 
     &:hover {
-        color: $teal !important;
+        color: $teal;
     }
 }
 
@@ -302,6 +302,8 @@ a {
 .product_wishlist {
     transition: all 0.25s;
     cursor: pointer;
+    font-size: 22px;
+    color: $main_corporate_color;
 
     &.is-active {
         border-color: $main_corporate_color !important;
