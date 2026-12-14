@@ -112,7 +112,7 @@ const ProductTopInfo = (
 
             {
                 (props.size_guide || props.delivery_and_return) &&
-                <div className="mt-4 d-flex gap-3 text-nowrap flex-wrap row-gap-1">
+                <div className="mt-3 d-flex gap-3 text-nowrap flex-wrap row-gap-1">
                     {
                         props.size_guide &&
                         <ButtonWithPopup

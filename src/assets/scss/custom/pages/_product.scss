@@ -251,7 +251,7 @@ a {
     color: $body-color;
 
     &:hover {
-        color: $teal;
+        color: var(--main-color);
     }
 }
 

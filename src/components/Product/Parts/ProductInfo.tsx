@@ -25,7 +25,7 @@ const ProductInfo = (
     const tShops = useTranslations('Shops');
 
     return (
-        <div className="mt-4">
+        <div className="mt-3">
             <p className="text-muted mb-1">
                 <span className="text-body">SKU:</span> {sku}
             </p>
@@ -103,7 +103,7 @@ const ProductInfo = (
             }
 
             {stock_status === 'in_stock' && shops && shops.length > 0 && (
-                <div className="mt-2">
+                <div className="mt-3">
                     <h6>{t('shop_availability')}:</h6>
 
                     <Accordion>
