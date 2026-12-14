@@ -4,6 +4,7 @@ import {ProductsGridLayoutObject} from "@interfaces/entities/blocks/products-gri
 import {AdvantagesLayoutObject} from "@interfaces/entities/blocks/advantages";
 import {BannersLayoutObject} from "@interfaces/entities/blocks/banners";
 import {ContentBlockLayoutObject} from "@interfaces/entities/blocks/content-block";
+import {CodeLayoutObject} from "@interfaces/entities/blocks/code";
 import {InstagramGridLayoutObject} from "@interfaces/entities/blocks/instagram-grid";
 import {ProductGridWithTabsLayoutObject} from "@interfaces/entities/blocks/products-grid-with-tabs";
 import {BannersSliderLayoutObject} from "@interfaces/entities/blocks/banners-slider";
@@ -37,6 +38,7 @@ export type LayoutObject =
     | (LayoutBaseObject & BannersSliderLayoutObject)
     | (LayoutBaseObject & BannersLayoutObject)
     | (LayoutBaseObject & ContentBlockLayoutObject)
+    | (LayoutBaseObject & CodeLayoutObject)
     | (LayoutBaseObject & InstagramGridLayoutObject)
     | (LayoutBaseObject & ProductGridWithTabsLayoutObject)
     | (LayoutBaseObject & FaqLayoutObject)

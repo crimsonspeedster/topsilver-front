@@ -146,6 +146,7 @@ export const contentEntityBlocksMap: Record<BlockLayout, ComponentType<any>> = {
     Advantages: dynamic(() => import('@src/components/Blocks/Advantages')),
     Banners: dynamic(() => import('@src/components/Blocks/Banners')),
     CategoriesGrid: dynamic(() => import('@src/components/Blocks/CategoriesGrid')),
+    Code: dynamic(() => import('@src/components/Blocks/CodeBlock')),
     ContentBlock: dynamic(() => import('@src/components/Blocks/ContentBlock')),
     InstagramGrid: dynamic(() => import('@src/components/Blocks/InstagramGrid')),
     ProductsGrid: dynamic(() => import('@src/components/Blocks/ProductsGrid')),
