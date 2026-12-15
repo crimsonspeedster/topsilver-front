@@ -43,6 +43,8 @@ export default async function Layout({children}: LayoutProps) {
     const menus = await getMenusSSR();
     const settingsData = await getSettingsSSR();
 
+    console.log('menus ', menus, settingsData);
+
     const footerMenuFirst = menus.find(item => item.location.name === 'footer_first');
     const footerMenuSecond = menus.find(item => item.location.name === 'footer_second');
     const footerMenuThird = menus.find(item => item.location.name === 'footer_third');
