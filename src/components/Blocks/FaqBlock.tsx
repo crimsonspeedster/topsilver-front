@@ -5,8 +5,6 @@ import Accordion from 'react-bootstrap/Accordion';
 import FaqBlockItem from "@src/components/Blocks/FaqBlockItem";
 
 const FaqBlock = (props: FaqObject) => {
-    console.log(props.items);
-
     return (
         <section className="py-5">
             <div className="container">

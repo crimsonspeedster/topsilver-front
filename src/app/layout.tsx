@@ -40,40 +40,30 @@ export const metadata: Metadata = {
 };
 
 export default async function Layout({children}: LayoutProps) {
-    // const menus = await getMenusSSR();
+    const menus = await getMenusSSR();
     const settingsData = await getSettingsSSR();
 
-    // console.log('menus ', menus, settingsData);
-
-    // const footerMenuFirst = menus.find(item => item.location.name === 'footer_first');
-    // const footerMenuSecond = menus.find(item => item.location.name === 'footer_second');
-    // const footerMenuThird = menus.find(item => item.location.name === 'footer_third');
-    // const headerMenu = menus.find(item => item.location.name === 'header');
-    // const mobileMenu = menus.find(item => item.location.name === 'mobile');
+    const footerMenuFirst = menus.find(item => item.location.name === 'footer_first');
+    const footerMenuSecond = menus.find(item => item.location.name === 'footer_second');
+    const footerMenuThird = menus.find(item => item.location.name === 'footer_third');
+    const headerMenu = menus.find(item => item.location.name === 'header');
+    const mobileMenu = menus.find(item => item.location.name === 'mobile');
 
     const logoFromSettings = searchSettingByKey('logo', settingsData);
-    // const topBannerFromSettings = searchSettingByKey('top_banner_text', settingsData);
-    // const subscribeDescriptionFromSettings = searchSettingByKey('subscribe_text', settingsData);
-    // const socialLinksFromSettings = searchSettingByKey('social_links', settingsData);
-    // const footerDescriptionFromSettings = searchSettingByKey('footer_description', settingsData);
-    // const contactsFromSettings = searchSettingByKey('contacts', settingsData);
-    // const freeShippingFromSettings = searchSettingByKey('free_shipping', settingsData);
-
-    console.log('logo from settings -> ', logoFromSettings);
-
-    const topBannerFromSettings='';
-    const headerMenu = null;
-    const mobileMenu = null;
-    const socialLinksFromSettings = null;
-    const freeShippingFromSettings = null;
+    const topBannerFromSettings = searchSettingByKey('top_banner_text', settingsData);
+    const subscribeDescriptionFromSettings = searchSettingByKey('subscribe_text', settingsData);
+    const socialLinksFromSettings = searchSettingByKey('social_links', settingsData);
+    const footerDescriptionFromSettings = searchSettingByKey('footer_description', settingsData);
+    const contactsFromSettings = searchSettingByKey('contacts', settingsData);
+    const freeShippingFromSettings = searchSettingByKey('free_shipping', settingsData);
 
     return (
         <html lang="uk">
             <body>
                 <NextIntlClientProvider>
-                    {/*<AuthProvider>*/}
-                    {/*    <CartProvider>*/}
-                    {/*        <WishlistProvider>*/}
+                    <AuthProvider>
+                        <CartProvider>
+                            <WishlistProvider>
                                 <LayoutHeader4
                                     logo={logoFromSettings ?? LogoPlaceholder}
                                     topBanner={topBannerFromSettings ? topBannerFromSettings as string : undefined}
@@ -87,35 +77,35 @@ export default async function Layout({children}: LayoutProps) {
                                     {children}
                                 </main>
 
-                                {/*<ProductPopups />*/}
+                                <ProductPopups />
 
-                                {/*<FooterLingeries*/}
-                                {/*    contacts={contactsFromSettings as (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[]}*/}
-                                {/*    logo={logoFromSettings ?? LogoPlaceholder}*/}
-                                {/*    description={footerDescriptionFromSettings as string}*/}
-                                {/*    footerMenuFirst={footerMenuFirst}*/}
-                                {/*    footerMenuSecond={footerMenuSecond}*/}
-                                {/*    footerMenuThird={footerMenuThird}*/}
-                                {/*    subscribeDescription={subscribeDescriptionFromSettings ? subscribeDescriptionFromSettings as string : undefined}*/}
-                                {/*/>*/}
+                                <FooterLingeries
+                                    contacts={contactsFromSettings as (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[]}
+                                    logo={logoFromSettings ?? LogoPlaceholder}
+                                    description={footerDescriptionFromSettings as string}
+                                    footerMenuFirst={footerMenuFirst}
+                                    footerMenuSecond={footerMenuSecond}
+                                    footerMenuThird={footerMenuThird}
+                                    subscribeDescription={subscribeDescriptionFromSettings ? subscribeDescriptionFromSettings as string : undefined}
+                                />
 
-                                {/*<ButtonUp />*/}
+                                <ButtonUp />
 
-                                {/*<ToastContainer*/}
-                                {/*    autoClose={3000}*/}
-                                {/*    hideProgressBar={false}*/}
-                                {/*    newestOnTop={true}*/}
-                                {/*    closeOnClick={true}*/}
-                                {/*    pauseOnHover={true}*/}
-                                {/*    position="top-right"*/}
-                                {/*/>*/}
+                                <ToastContainer
+                                    autoClose={3000}
+                                    hideProgressBar={false}
+                                    newestOnTop={true}
+                                    closeOnClick={true}
+                                    pauseOnHover={true}
+                                    position="top-right"
+                                />
 
-                                {/*<div*/}
-                                {/*    className="backdrop-shadow d-none"*/}
-                                {/*/>*/}
-                            {/*</WishlistProvider>*/}
-                    {/*    </CartProvider>*/}
-                    {/*</AuthProvider>*/}
+                                <div
+                                    className="backdrop-shadow d-none"
+                                />
+                            </WishlistProvider>
+                        </CartProvider>
+                    </AuthProvider>
                 </NextIntlClientProvider>
             </body>
         </html>

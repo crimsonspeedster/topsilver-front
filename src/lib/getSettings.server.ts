@@ -3,8 +3,6 @@ import {SettingsPromiseObject} from "@interfaces/entities/settings";
 
 
 export const getSettingsSSR = async (): Promise<SettingsPromiseObject[]> => {
-    console.log("SETTINGS");
-
     try {
         const res = await axiosClient.get('/settings');
 
