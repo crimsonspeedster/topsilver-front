@@ -22,7 +22,12 @@ const PaginationComponent = (
     const t = useTranslations('Pagination');
     const searchParams = useSearchParams();
     const { total_pages } = pagination;
-    const pages = Array.from({ length: total_pages }, (_, i) => i + 1);
+    const visiblePageCount = Math.min(3, total_pages);
+    const firstPage = Math.min(
+        Math.max(1, current_page - 1),
+        total_pages - visiblePageCount + 1
+    );
+    const pages = Array.from({ length: visiblePageCount }, (_, i) => firstPage + i);
     const buildHref = (page: number) => {
         const params = new URLSearchParams(
             searchParams.toString()
@@ -56,6 +61,10 @@ const PaginationComponent = (
                     </li>
                 }
 
+                {firstPage > 1 && (
+                    <li aria-hidden="true"><span>...</span></li>
+                )}
+
                 {pages.map((page) => (
                     <li
                         key={page}
@@ -72,6 +81,10 @@ const PaginationComponent = (
                         )}
                     </li>
                 ))}
+
+                {firstPage + visiblePageCount - 1 < total_pages && (
+                    <li aria-hidden="true"><span>...</span></li>
+                )}
 
                 {
                     current_page < total_pages &&
