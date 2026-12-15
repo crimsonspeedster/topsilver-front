@@ -8,7 +8,7 @@ export default async function ShopsPage() {
     const currentPage = 1;
     const data = await getShopsSSR(currentPage);
 
-    console.log('data', data);
+    console.log('DATA FROM SHOPS ', data);
 
     if (!data?.shops || data.shops.length === 0) {
         notFound();

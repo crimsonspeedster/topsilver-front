@@ -55,6 +55,8 @@ const Page = async (
 
     const settingsData = await getSettingsSSR();
 
+    console.log("DATA FROM SLUG RESOLVER -> ", data);
+
     if (!data) {
         notFound();
     }

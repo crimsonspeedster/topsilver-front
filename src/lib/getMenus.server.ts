@@ -8,8 +8,6 @@ export const getMenusSSR = async (): Promise<MenuObject[]> => {
     try {
         const res = await axiosClient.get('/menus');
 
-        console.log(res);
-
         return res.data.data;
     }
     catch (error) {
