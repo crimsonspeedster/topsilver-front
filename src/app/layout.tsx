@@ -43,21 +43,29 @@ export default async function Layout({children}: LayoutProps) {
     const menus = await getMenusSSR();
     const settingsData = await getSettingsSSR();
 
-    console.log('menus ', menus, settingsData);
+    // console.log('menus ', menus, settingsData);
 
-    const footerMenuFirst = menus.find(item => item.location.name === 'footer_first');
-    const footerMenuSecond = menus.find(item => item.location.name === 'footer_second');
-    const footerMenuThird = menus.find(item => item.location.name === 'footer_third');
-    const headerMenu = menus.find(item => item.location.name === 'header');
-    const mobileMenu = menus.find(item => item.location.name === 'mobile');
+    // const footerMenuFirst = menus.find(item => item.location.name === 'footer_first');
+    // const footerMenuSecond = menus.find(item => item.location.name === 'footer_second');
+    // const footerMenuThird = menus.find(item => item.location.name === 'footer_third');
+    // const headerMenu = menus.find(item => item.location.name === 'header');
+    // const mobileMenu = menus.find(item => item.location.name === 'mobile');
 
     const logoFromSettings = searchSettingByKey('logo', settingsData);
-    const topBannerFromSettings = searchSettingByKey('top_banner_text', settingsData);
-    const subscribeDescriptionFromSettings = searchSettingByKey('subscribe_text', settingsData);
-    const socialLinksFromSettings = searchSettingByKey('social_links', settingsData);
-    const footerDescriptionFromSettings = searchSettingByKey('footer_description', settingsData);
-    const contactsFromSettings = searchSettingByKey('contacts', settingsData);
-    const freeShippingFromSettings = searchSettingByKey('free_shipping', settingsData);
+    // const topBannerFromSettings = searchSettingByKey('top_banner_text', settingsData);
+    // const subscribeDescriptionFromSettings = searchSettingByKey('subscribe_text', settingsData);
+    // const socialLinksFromSettings = searchSettingByKey('social_links', settingsData);
+    // const footerDescriptionFromSettings = searchSettingByKey('footer_description', settingsData);
+    // const contactsFromSettings = searchSettingByKey('contacts', settingsData);
+    // const freeShippingFromSettings = searchSettingByKey('free_shipping', settingsData);
+
+    console.log('logo from settings -> ', logoFromSettings);
+
+    const topBannerFromSettings='';
+    const headerMenu = null;
+    const mobileMenu = null;
+    const socialLinksFromSettings = null;
+    const freeShippingFromSettings = null;
 
     return (
         <html lang="uk">
