@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Layout({children}: LayoutProps) {
-    const menus = await getMenusSSR();
+    // const menus = await getMenusSSR();
     const settingsData = await getSettingsSSR();
 
     // console.log('menus ', menus, settingsData);
