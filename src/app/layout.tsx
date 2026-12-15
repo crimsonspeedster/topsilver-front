@@ -63,9 +63,9 @@ export default async function Layout({children}: LayoutProps) {
         <html lang="uk">
             <body>
                 <NextIntlClientProvider>
-                    <AuthProvider>
-                        <CartProvider>
-                            <WishlistProvider>
+                    {/*<AuthProvider>*/}
+                    {/*    <CartProvider>*/}
+                    {/*        <WishlistProvider>*/}
                                 <LayoutHeader4
                                     logo={logoFromSettings ?? LogoPlaceholder}
                                     topBanner={topBannerFromSettings ? topBannerFromSettings as string : undefined}
@@ -79,35 +79,35 @@ export default async function Layout({children}: LayoutProps) {
                                     {children}
                                 </main>
 
-                                <ProductPopups />
+                                {/*<ProductPopups />*/}
 
-                                <FooterLingeries
-                                    contacts={contactsFromSettings as (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[]}
-                                    logo={logoFromSettings ?? LogoPlaceholder}
-                                    description={footerDescriptionFromSettings as string}
-                                    footerMenuFirst={footerMenuFirst}
-                                    footerMenuSecond={footerMenuSecond}
-                                    footerMenuThird={footerMenuThird}
-                                    subscribeDescription={subscribeDescriptionFromSettings ? subscribeDescriptionFromSettings as string : undefined}
-                                />
+                                {/*<FooterLingeries*/}
+                                {/*    contacts={contactsFromSettings as (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[]}*/}
+                                {/*    logo={logoFromSettings ?? LogoPlaceholder}*/}
+                                {/*    description={footerDescriptionFromSettings as string}*/}
+                                {/*    footerMenuFirst={footerMenuFirst}*/}
+                                {/*    footerMenuSecond={footerMenuSecond}*/}
+                                {/*    footerMenuThird={footerMenuThird}*/}
+                                {/*    subscribeDescription={subscribeDescriptionFromSettings ? subscribeDescriptionFromSettings as string : undefined}*/}
+                                {/*/>*/}
 
-                                <ButtonUp />
+                                {/*<ButtonUp />*/}
 
-                                <ToastContainer
-                                    autoClose={3000}
-                                    hideProgressBar={false}
-                                    newestOnTop={true}
-                                    closeOnClick={true}
-                                    pauseOnHover={true}
-                                    position="top-right"
-                                />
+                                {/*<ToastContainer*/}
+                                {/*    autoClose={3000}*/}
+                                {/*    hideProgressBar={false}*/}
+                                {/*    newestOnTop={true}*/}
+                                {/*    closeOnClick={true}*/}
+                                {/*    pauseOnHover={true}*/}
+                                {/*    position="top-right"*/}
+                                {/*/>*/}
 
-                                <div
-                                    className="backdrop-shadow d-none"
-                                />
-                            </WishlistProvider>
-                        </CartProvider>
-                    </AuthProvider>
+                                {/*<div*/}
+                                {/*    className="backdrop-shadow d-none"*/}
+                                {/*/>*/}
+                            {/*</WishlistProvider>*/}
+                    {/*    </CartProvider>*/}
+                    {/*</AuthProvider>*/}
                 </NextIntlClientProvider>
             </body>
         </html>
