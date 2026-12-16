@@ -2,6 +2,7 @@ import {useTranslations} from "next-intl";
 import Link from "next/link";
 import {Accordion} from "react-bootstrap";
 import {ProductObject} from "@interfaces/entities/product";
+import {boolean} from "yup";
 
 type Props = Pick<
     ProductObject,
@@ -9,7 +10,11 @@ type Props = Pick<
     | 'promotions'
     | 'categories'
     | 'sku'
-> & Partial<Pick<ProductObject, 'stock_status' | 'shops'>>;
+    | 'stock_status'
+    | 'shops'
+> & {
+    enableShopAvailability?: boolean,
+};
 
 const ProductInfo = (
     {
@@ -19,6 +24,7 @@ const ProductInfo = (
         categories,
         sku,
         shops,
+        enableShopAvailability,
     }: Props
 ) => {
     const t = useTranslations('Product');
@@ -102,7 +108,7 @@ const ProductInfo = (
                 </p>
             }
 
-            {stock_status === 'in_stock' && shops && shops.length > 0 && (
+            {enableShopAvailability && stock_status === 'in_stock' && shops && shops.length > 0 && (
                 <div className="mt-3">
                     <h6>{t('shop_availability')}:</h6>
 

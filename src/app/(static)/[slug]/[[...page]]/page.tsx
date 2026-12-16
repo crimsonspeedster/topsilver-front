@@ -98,6 +98,7 @@ const Page = async (
             const productAdvantagesFromSettings = searchSettingByKey('product_advantages', settingsData);
             const DeliveryAndReturnFromSettings = searchSettingByKey('delivery_and_return', settingsData);
             const SizeGuideFromSettings = searchSettingByKey('size_guide', settingsData);
+            const enableShopAvailability = searchSettingByKey('enable_shop_availability', settingsData) ?? false;
 
             return <ProductDetailTemplate
                 prev_next={data.prev_next}
@@ -107,6 +108,7 @@ const Page = async (
                 advantages={productAdvantagesFromSettings ? productAdvantagesFromSettings as (LayoutBaseObject & AdvantagesLayoutObject)[] : undefined}
                 size_guide={SizeGuideFromSettings ? SizeGuideFromSettings as string : null}
                 delivery_and_return={DeliveryAndReturnFromSettings ? DeliveryAndReturnFromSettings as string : null}
+                enableShopAvailability={enableShopAvailability as boolean}
             />;
         case 'shop':
             return (

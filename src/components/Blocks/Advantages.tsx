@@ -6,7 +6,7 @@ const Advantages = (props: AdvantagesObject) => {
     return (
         <div className="kalles-section-type-shipping">
             <div className="container">
-                <div className="gap-4 d-flex overflow-x-auto">
+                <div className="gap-4 advantages__row">
                     {
                         props.blocks.map((item, index) => (
                             <AdvantageItem

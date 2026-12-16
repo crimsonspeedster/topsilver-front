@@ -3,7 +3,37 @@
 }
 
 .w-max {
-    width: max-content;
+    width: max-content !important;
+}
+
+@media (min-width: 576px) {
+    .w-sm-max {
+        width: max-content !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .w-md-max {
+        width: max-content !important;;
+    }
+}
+
+@media (min-width: 992px) {
+    .w-lg-max {
+        width: max-content !important;;
+    }
+}
+
+@media (min-width: 1200px) {
+    .w-xl-max {
+        width: max-content !important;;
+    }
+}
+
+@media (min-width: 1400px) {
+    .w-xxl-max {
+        width: max-content !important;;
+    }
 }
 
 .cart {

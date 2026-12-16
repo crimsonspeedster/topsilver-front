@@ -55,6 +55,7 @@ const ProductTop = (
                             shops={props.shops}
                             size_guide={props.size_guide}
                             delivery_and_return={props.delivery_and_return}
+                            enableShopAvailability={props.enableShopAvailability}
                         />
                     </Col>
                 </Row>

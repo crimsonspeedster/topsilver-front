@@ -26,6 +26,7 @@ type Props = {
     }
     size_guide: string|null,
     delivery_and_return: string|null,
+    enableShopAvailability?: boolean,
 }
 
 const ProductDetailTemplate = (
@@ -36,6 +37,7 @@ const ProductDetailTemplate = (
         reviews,
         advantages,
         size_guide,
+        enableShopAvailability,
         delivery_and_return,
     }: Props
 ) => {
@@ -111,6 +113,7 @@ const ProductDetailTemplate = (
                 stock_status={product.stock_status}
                 bundles={product.bundles}
                 shops={product.shops}
+                enableShopAvailability={enableShopAvailability}
             />
 
             <ProductTabs

@@ -26,6 +26,7 @@ export type ProductTopProps = Pick<
 >  & {
     size_guide: string|null,
     delivery_and_return: string|null,
+    enableShopAvailability?: boolean,
 };
 
 export type ProductTopInfoProps = Pick<
@@ -50,6 +51,7 @@ export type ProductTopInfoProps = Pick<
 > & {
     size_guide: string|null,
     delivery_and_return: string|null,
+    enableShopAvailability?: boolean,
 };
 
 export type ProductPurchaseProps = Pick<

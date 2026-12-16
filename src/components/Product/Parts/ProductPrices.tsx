@@ -19,7 +19,7 @@ const ProductPrices = (
 
     if (price_on_sale_formatted && discount_percent) {
         return (
-            <>
+            <div>
                 <div className="fs-16 me-2 d-flex w-max flex-wrap gap-1 align-items-center">
                     <span className="text-danger fs-20">{price_on_sale_formatted}</span>
 
@@ -29,7 +29,7 @@ const ProductPrices = (
                 <div className="text-danger">
                     {tOrderDetails('discount')} {discount_percent}%
                 </div>
-            </>
+            </div>
         );
     }
 
