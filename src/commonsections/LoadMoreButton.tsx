@@ -26,7 +26,7 @@ const LoadMoreButton = (
             <button
                 disabled={isLoading}
                 onClick={onLoadMore}
-                className="btn-load btn btn-custom-dark fw-semibold min-w-150 rounded-pill"
+                className="btn btn-primary fw-semibold min-w-150 rounded-pill"
             >
                 {t('loadMore')}
             </button>

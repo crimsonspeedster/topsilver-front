@@ -15,7 +15,7 @@ const CategoriesGridItem = ({ item }: { item: CategoriesGridItemLayoutObject }) 
                     alt={item.attributes.category.title}
                     width={600}
                     height={800}
-                    className="object-fit-cover object-center"
+                    className="object-fit-contain object-center"
                 />
             </div>
 

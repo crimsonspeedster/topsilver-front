@@ -4,24 +4,21 @@ import BannersItem from "@src/components/Blocks/BannersItem";
 
 
 const Banners = (props: BannersObject) => {
+    const banners_layout_type: string = props.layout_type ?? '3x3';
+
     return (
-        <section className="banner-section position-relative mt-5 pt-4">
+        <section className="banner-section py-5">
             <div className="container">
-                <Row className="g-2 g-md-4">
+                <div className={`banner-section__row banner-section__row--${banners_layout_type}`}>
                     {
                         props.banners.map((item, index) => (
-                            <Col
+                            <BannersItem
                                 key={index}
-                                md={props.layout_type === '3x3' ? 4 : undefined}
-                                lg={props.layout_type === '2x2' ? 6 : undefined}
-                            >
-                                <BannersItem
-                                    item={item.attributes}
-                                />
-                            </Col>
+                                item={item.attributes}
+                            />
                         ))
                     }
-                </Row>
+                </div>
             </div>
         </section>
     );

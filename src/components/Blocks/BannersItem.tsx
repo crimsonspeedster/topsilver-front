@@ -24,13 +24,35 @@ const BannersItem = ({item}: {item: BannersItemObject}) => {
 
     const content = (
         <>
-            <Image
-                src={item.image}
-                alt={item.title}
-                width={600}
-                height={300}
-                className="hover-zoom-img object-fit-cover object-center"
-            />
+            <picture>
+                {
+                    item.image_mob &&
+                    <source
+                        media="(max-width: 767px)"
+                        srcSet={item.image_mob}
+                        width="768"
+                        height="900"
+                    />
+                }
+
+                {
+                    item.image_laptop &&
+                    <source
+                        media="(max-width: 1023px)"
+                        srcSet={item.image_laptop}
+                        width="1026"
+                        height="600"
+                    />
+                }
+
+                <Image
+                    src={item.image}
+                    alt={item.title}
+                    width={600}
+                    height={600}
+                    className="hover-zoom-img object-fit-cover object-center w-100 h-100"
+                />
+            </picture>
 
             <div className={layoutClasses}>
                 <div className={layoutSchemeClasses}>
@@ -60,9 +82,7 @@ const BannersItem = ({item}: {item: BannersItemObject}) => {
         return (
             <a
                 href={item.link}
-                target="_blank"
-                rel="noopener noreferrer noindex"
-                className="position-relative hover-zoom d-block"
+                className="position-relative hover-zoom banner-item"
             >
                 {content}
             </a>
@@ -72,7 +92,7 @@ const BannersItem = ({item}: {item: BannersItemObject}) => {
     return (
         <Link
             href={item.link}
-            className="position-relative hover-zoom d-block"
+            className="position-relative hover-zoom banner-item"
         >
             {content}
         </Link>

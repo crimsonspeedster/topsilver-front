@@ -14,6 +14,8 @@ export type BannersItemObject = {
     link: string;
     link_type: 'external' | 'internal';
     image: string;
+    image_laptop?: string | null;
+    image_mob?: string | null;
     type: 'bottom' | 'center';
 }
 
