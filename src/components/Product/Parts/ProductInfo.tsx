@@ -33,7 +33,7 @@ const ProductInfo = (
     return (
         <div className="mt-3">
             <p className="text-muted mb-1">
-                <span className="text-body">SKU:</span> {sku}
+                <span className="text-body">{t('sku')}:</span> {sku}
             </p>
 
             {

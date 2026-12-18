@@ -129,7 +129,8 @@ a.btn-secondary,
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     gap: 0.5rem;
 }
 
@@ -147,11 +148,26 @@ article p:last-child {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    @media (max-width: 991px) {
+    @media (max-width: 1199px) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @media (max-width: 575px) {
+    @media (max-width: 767px) {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+.content {
+    *:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.corporate-color {
+    color: $main_corporate_color;
+}
+
+.menu-title {
+    font-weight: 700;
+    margin-bottom: 1rem;
 }

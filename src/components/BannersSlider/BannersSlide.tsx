@@ -16,13 +16,35 @@ const BannersSlide = (
 
     return (
         <div className="position-relative banners__slide d-flex align-items-center">
-            <Image
-                src={item.image}
-                alt={item.title ?? 'banner'}
-                width={1920}
-                height={700}
-                className="object-fit-contain object-center w-100 top-0 left-0 h-100 z-1"
-            />
+            <picture>
+                {
+                    item.image_mob &&
+                    <source
+                        media="(max-width: 767px)"
+                        srcSet={item.image_mob}
+                        width="768"
+                        height="900"
+                    />
+                }
+
+                {
+                    item.image_laptop &&
+                    <source
+                        media="(max-width: 1023px)"
+                        srcSet={item.image_laptop}
+                        width="1026"
+                        height="600"
+                    />
+                }
+
+                <Image
+                    src={item.image_pc}
+                    alt={item.title ?? 'banner'}
+                    width={1920}
+                    height={700}
+                    className="object-fit-contain object-center w-100 top-0 left-0 h-100 z-1"
+                />
+            </picture>
 
             {
                 item.button && item.button.length > 0 &&

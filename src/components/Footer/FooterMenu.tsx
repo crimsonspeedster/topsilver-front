@@ -29,7 +29,7 @@ const FooterMenu = (
                 <h5>{menu.name}</h5>
             </button>
 
-            <h5 className="fw-medium d-none d-md-block">{menu.name}</h5>
+            <h5 className="menu-title d-none d-md-block">{menu.name}</h5>
 
             <div className={`accordion-collapse collapse ${isOpen ? 'show' : ''}`}>
                 <div className="mt-md-4 pt-md-2">

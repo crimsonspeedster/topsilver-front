@@ -37,7 +37,6 @@ export default async function NotFound() {
                     <img
                         src={BgMob.src}
                         alt="background"
-                        className=""
                         width={BgMob.width}
                         height={BgMob.height}
                     />

@@ -15,7 +15,12 @@ const AdvantageItem = ({item} : {item: AdvantageObject}) => {
             <div className="flex-grow-1">
                 <h6 className="text-uppercase font-playfair">{item.title}</h6>
 
-                <p className="text-muted mb-0">{item.description}</p>
+                <div
+                    className="text-muted mb-0 content"
+                    dangerouslySetInnerHTML={{
+                        __html: item.description
+                    }}
+                />
             </div>
         </div>
     );

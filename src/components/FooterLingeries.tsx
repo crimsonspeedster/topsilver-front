@@ -1,12 +1,11 @@
 "use client";
 
 import {MenuObject} from "@interfaces/entities/menu";
+import {useTranslations} from "next-intl";
 import LogoBlock from "@src/components/Headers/LogoBlock";
-// import SocialNav from "@src/components/Headers/SocialNav";
 import ContactsNav from "@src/components/Footer/ContactsNav";
 import Subscribe from "@src/components/Footer/Subscribe";
 import FooterMenu from "@src/components/Footer/FooterMenu";
-// import {SocialLinkItemLayoutObject} from "@interfaces/entities/blocks/social-link-item";
 import {ContactItemLinkLayoutObject, ContactItemTextLayoutObject} from "@interfaces/entities/blocks/contact-item";
 import Image from "next/image";
 import LogoVisaMaster from '@assets/images/logo/visamaster.webp';
@@ -20,6 +19,7 @@ type Props = {
     logo: string;
     description?: string | null;
     contacts?: (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[];
+    social?: (ContactItemTextLayoutObject | ContactItemLinkLayoutObject)[];
     subscribeDescription?: string | null;
 };
 
@@ -31,9 +31,12 @@ const FooterLingeries = (
         logo,
         description,
         contacts,
+        social,
         subscribeDescription,
     }: Props
 ) => {
+    const tCommon = useTranslations('Common');
+
     return (
         <footer className="footer footer-lingerie">
             <div className="container">
@@ -43,7 +46,7 @@ const FooterLingeries = (
                 />
 
                 <div
-                    className="accordion row mt-2"
+                    className="accordion row mt-4"
                     id="footer-accordion"
                 >
                     <div className="col-md-4 col-lg-3 mb-2 footer-accordion-item">
@@ -59,18 +62,27 @@ const FooterLingeries = (
                         }
 
                         {
-                            contacts && contacts.length > 0 &&
-                            <div>
+                            ((contacts && contacts.length > 0) || (social && social.length > 0)) &&
+                            <div className="d-flex flex-column gap-4">
                                 {
                                     contacts && contacts.length > 0 &&
                                     <ContactsNav
+                                        title={tCommon('contacts_title')}
                                         contacts={contacts}
+                                    />
+                                }
+
+                                {
+                                    social && social.length > 0 &&
+                                    <ContactsNav
+                                        title={tCommon('social_title')}
+                                        contacts={social}
                                     />
                                 }
                             </div>
                         }
 
-                        <ul className="icons-list mt-2">
+                        <ul className="icons-list mt-4">
                             <li>
                                 <Image
                                     src={LogoVisaMaster}

@@ -16,13 +16,13 @@ const BannersSlider = (props: BannersSliderObject) => {
                 slidesPerView={1}
                 spaceBetween={0}
                 autoHeight={false}
-                navigation={true}
+                navigation={false}
                 loop={true}
                 autoplay={{
                     delay: 7000,
                     disableOnInteraction: true,
                 }}
-                modules={[Pagination, Navigation, Autoplay]}
+                modules={[Pagination, Autoplay]}
                 pagination={{
                     clickable: true,
                 }}

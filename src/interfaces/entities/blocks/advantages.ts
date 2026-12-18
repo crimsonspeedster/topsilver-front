@@ -16,7 +16,7 @@ export type AdvantagesLayoutObject = {
 };
 
 export type AdvantageLayoutObject =
-    | (LayoutBaseObject & {
-         layout: 'AdvantageItem';
-         attributes: AdvantageObject;
+    (LayoutBaseObject & {
+        layout: 'AdvantageItem';
+        attributes: AdvantageObject;
     });

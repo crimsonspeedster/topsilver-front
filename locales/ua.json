@@ -107,7 +107,9 @@
     "email_verification_failed_or_expired": "Не вдалося перевірити або термін дії посилання закінчився.",
     "return_to_home": "Повернутись на головну сторінку",
     "enter_your_email": "Введіть свою електронну адресу, і ми надішлемо вам посилання для скидання налаштувань",
-    "we_in_instagram": "TOP SILVER В INSTAGRAM"
+    "we_in_instagram": "TOP SILVER В INSTAGRAM",
+    "social_title": "Ми в соцмережах",
+    "contacts_title": "Контакти"
   },
   "Thanks": {
     "order_successful": "Замовлення виконано",
@@ -148,6 +150,7 @@
     "collections": "Колекції",
     "promotions": "Акції",
     "reviews": "відгуків",
+    "sku": "Артикул",
     "delivery_and_return": "Доставка та повернення",
     "size_guid": "Довідник розмірів",
     "out_of_stock": "Немає в наявності",
