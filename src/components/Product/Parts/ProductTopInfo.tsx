@@ -69,7 +69,7 @@ const ProductTopInfo = (
 
                         <button
                             onClick={handleHintClick}
-                            className="btn mt-2 text-uppercase btn-secondary d-flex gap-1 justify-content-center align-items-center w-100 w-sm-max"
+                            className="btn mt-2 text-uppercase btn-secondary btn--with_min_width d-flex gap-1 justify-content-center align-items-center w-100 w-sm-max"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"

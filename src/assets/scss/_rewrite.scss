@@ -237,3 +237,11 @@ article p:last-child {
         font-size: 14px;
     }
 }
+
+.btn--with_min_width {
+    min-width: 167px;
+
+    @media (max-width: 575px) {
+        min-width: auto;
+    }
+}

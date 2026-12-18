@@ -204,7 +204,7 @@ const ProductPurchase = (
                         {/*/>*/}
 
                         <button
-                            className="text-uppercase btn btn-primary"
+                            className="text-uppercase btn btn-primary btn--with_min_width"
                             disabled={isSubmitting}
                             onClick={handleBuy}
                         >
@@ -214,7 +214,7 @@ const ProductPurchase = (
                         {
                             props.showBuyInOnClick &&
                             <button
-                                className="text-uppercase btn btn-secondary"
+                                className="text-uppercase btn btn-secondary btn--with_min_width"
                                 disabled={isSubmitting}
                                 onClick={handleBuyInOneClick}
                             >
