@@ -18,7 +18,7 @@ const MenuItem = (props: MenuElementObject) => {
                             return (
                                 <li key={item.id} className="nav-item">
                                     <LinkComponent
-                                        className="nav-link"
+                                        className="nav-link h-auto"
                                         href={item.url}
                                     >
                                         {item.title}
