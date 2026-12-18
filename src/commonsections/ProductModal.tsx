@@ -173,6 +173,8 @@ const ProductModal = (
                                 categories={product.categories}
                                 promotions={product.promotions}
                                 sku={product.sku}
+                                shops={[]}
+                                stock_status={product.stock_status}
                             />
 
                             <div>
