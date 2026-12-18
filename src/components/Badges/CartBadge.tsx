@@ -44,7 +44,7 @@ const CartBadge = (
                         d="m462.925781 255.191406h-26.855469v-120.839844c0-59.226562-48.183593-107.414062-107.410156-107.414062-59.226562 0-107.414062 48.1875-107.414062 107.414062v120.839844h-26.855469v-120.839844c0-74.039062 60.230469-134.2695308 134.269531-134.2695308 74.03125 0 134.265625 60.2304688 134.265625 134.2695308zm0 0"/>
                 </svg>
 
-                <span className="tcount bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">{cart.total_qty}</span>
+                <span className="tcount bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">{cart.total_qty}</span>
             </Link>
         );
     }
@@ -77,7 +77,7 @@ const CartBadge = (
                     d="m462.925781 255.191406h-26.855469v-120.839844c0-59.226562-48.183593-107.414062-107.410156-107.414062-59.226562 0-107.414062 48.1875-107.414062 107.414062v120.839844h-26.855469v-120.839844c0-74.039062 60.230469-134.2695308 134.269531-134.2695308 74.03125 0 134.265625 60.2304688 134.265625 134.2695308zm0 0"/>
             </svg>
 
-            <span className="tcount bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">{cart.total_qty}</span>
+            <span className="tcount bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">{cart.total_qty}</span>
         </button>
     );
 }

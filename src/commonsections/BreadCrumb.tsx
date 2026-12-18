@@ -22,7 +22,7 @@ const BreadCrumb = (
 ) => {
     return (
         <section className="main-project-section">
-            <Container>
+            <Container fluid={true}>
                 <div className="d-flex justify-content-between align-items-center py-3">
                     <nav className="customDiv" aria-label="breadcrumb">
                         <ol className="breadcrumb mb-0 fs-13">

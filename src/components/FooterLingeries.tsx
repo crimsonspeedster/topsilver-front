@@ -36,6 +36,14 @@ const FooterLingeries = (
     }: Props
 ) => {
     const tCommon = useTranslations('Common');
+    const footerMenuCount = [footerMenuFirst, footerMenuSecond, footerMenuThird]
+        .filter(Boolean)
+        .length;
+    const footerMenuColumnClass = footerMenuCount === 1
+        ? 'col-md-5 col-lg-4'
+        : footerMenuCount === 2
+            ? 'col-md-4 col-lg-3'
+            : 'col-md-3 col-lg-2';
 
     return (
         <footer className="footer footer-lingerie">
@@ -107,6 +115,7 @@ const FooterLingeries = (
                         footerMenuFirst &&
                         <FooterMenu
                             menu={footerMenuFirst}
+                            columnClass={footerMenuColumnClass}
                         />
                     }
 
@@ -114,6 +123,7 @@ const FooterLingeries = (
                         footerMenuSecond &&
                         <FooterMenu
                             menu={footerMenuSecond}
+                            columnClass={footerMenuColumnClass}
                         />
                     }
 
@@ -121,6 +131,7 @@ const FooterLingeries = (
                         footerMenuThird &&
                         <FooterMenu
                             menu={footerMenuThird}
+                            columnClass={footerMenuColumnClass}
                         />
                     }
 

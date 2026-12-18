@@ -7,6 +7,7 @@ import {SeoBlockObject} from "@interfaces/entities/seo";
 export type TaxonomyObject = {
     id: number,
     title: string,
+    overhead: string | null,
     description: string|null,
     content: LayoutObject[],
     media: MediaObject|null,

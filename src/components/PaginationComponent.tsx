@@ -71,7 +71,7 @@ const PaginationComponent = (
                         className={page === current_page ? "active" : ""}
                     >
                         {page === current_page ? (
-                            <span className="text-danger">
+                            <span className="text-primary">
                                     {page}
                                 </span>
                         ) : (

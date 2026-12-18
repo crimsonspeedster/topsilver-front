@@ -12,7 +12,7 @@ const WishListBadge = () => {
         >
             <i className="iccl iccl-heart" />
 
-            <span className="tcount bg-dark text-white rounded-circle d-flex align-items-center justify-content-center">
+            <span className="tcount bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">
                 {wishList.items_count}
             </span>
         </Link>

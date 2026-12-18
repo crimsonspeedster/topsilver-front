@@ -247,12 +247,12 @@
     line-height: 45px;
     font-size: 38px;
     border-radius: 3px;
-    color: $gray-700;
+    color: var(--main-color);
     box-shadow: 0 0 3px 0 rgba(0, 0, 0, .2);
     z-index: 2;
 
     &:hover {
-        color: $teal;
+        color: color-mix(in srgb, var(--main-color) 85%, black);
     }
 
     &.hidden {

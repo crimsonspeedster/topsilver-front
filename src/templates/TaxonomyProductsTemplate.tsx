@@ -33,6 +33,7 @@ const TaxonomyProductsTemplate = (props: TaxonomyProductsTemplateProps) => {
             {
                 props.entity &&
                 <PageBanner
+                    overhead={props.entity.overhead}
                     title={props.entity.title}
                     description={props.entity.description}
                     media={props.entity.banner}

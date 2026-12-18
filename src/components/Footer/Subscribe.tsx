@@ -68,7 +68,7 @@ const Subscribe = (
     });
 
     return (
-        <div className="col-md-6 mb-2 col-lg-3 footer-accordion-item">
+        <div className="col-md-12 mb-2 col-lg-3 footer-accordion-item">
             <div className="pt-md-2">
                 {
                     description &&

@@ -18,7 +18,7 @@ const ContactsNav = (
         <div>
             {
                 title &&
-                <h5 className="menu-title">{title}</h5>
+                <h5 className="menu-title corporate-color">{title}</h5>
             }
 
             <div className="contacts-nav">

@@ -9,6 +9,10 @@ $main_corporate_color: #49C5B1;
     background-color: $main_corporate_color !important;
 }
 
+.text-primary {
+    color: $main_corporate_color !important;
+}
+
 .btn-primary {
     --bs-btn-color: #fff;
 
@@ -170,4 +174,66 @@ article p:last-child {
 .menu-title {
     font-weight: 700;
     margin-bottom: 1rem;
+}
+
+.menu-item a:hover {
+    color: var(--main-color) !important;
+}
+
+.page-banner {
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: right center;
+
+    &__heading {
+        min-height: 170px;
+        padding: 1rem 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &__overhead {
+        color: $main_corporate_color;
+        font-size: 12px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+
+        @media (max-width: 991px) {
+            margin-bottom: 5px;
+        }
+    }
+
+    &__title {
+        font-size: 32px;
+        line-height: 1;
+        font-weight: 500;
+        position: relative;
+        width: max-content;
+        padding-bottom: 10px;
+
+        @media (max-width: 991px) {
+            font-size: 24px;
+            padding-bottom: 5px;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 25%;
+            height: 3px;
+            background: $main_corporate_color;
+
+            @media (max-width: 991px) {
+                height: 1px;
+            }
+        }
+    }
+
+    &__description {
+        font-size: 14px;
+    }
 }

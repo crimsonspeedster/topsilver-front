@@ -122,7 +122,9 @@
             font-size: 14px;
             font-weight: 600;
             padding: 12px 20px;
-            box-shadow: 1px 1px 0 0 rgba(0, 0, 0, .1);
+            background: var(--main-color);
+            color: #fff !important;
+            border-radius: 8px;
             min-width: 150px;
             text-align: center;
             transform: translateX(-50%);

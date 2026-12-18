@@ -7,11 +7,13 @@ import Link from "next/link";
 
 type Props = {
     menu: MenuObject;
+    columnClass: string;
 };
 
 const FooterMenu = (
     {
         menu,
+        columnClass,
     }: Props
 ) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -21,7 +23,7 @@ const FooterMenu = (
     }
 
     return (
-        <div className="col-md-3 col-lg-2 mb-2 accordion-item footer-accordion-item">
+        <div className={`${columnClass} mb-2 accordion-item footer-accordion-item`}>
             <button
                 className={`accordion-button footer-accordion-button px-0  ${!isOpen ? 'collapsed' : ''}`}
                 onClick={handleClick}
@@ -29,7 +31,7 @@ const FooterMenu = (
                 <h5>{menu.name}</h5>
             </button>
 
-            <h5 className="menu-title d-none d-md-block">{menu.name}</h5>
+            <h5 className="menu-title corporate-color d-none d-md-block">{menu.name}</h5>
 
             <div className={`accordion-collapse collapse ${isOpen ? 'show' : ''}`}>
                 <div className="mt-md-4 pt-md-2">
