@@ -6,12 +6,9 @@ export const getSettingsSSR = async (): Promise<SettingsPromiseObject[]> => {
     try {
         const res = await axiosClient.get('/settings');
 
-        console.log(res);
-
         return res.data.data;
     }
     catch (error) {
-        console.log(error);
         return [];
     }
 }

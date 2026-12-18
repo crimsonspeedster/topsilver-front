@@ -55,8 +55,6 @@ const Page = async (
 
     const settingsData = await getSettingsSSR();
 
-    console.log(settingsData);
-
     if (!data) {
         notFound();
     }
